@@ -24,7 +24,11 @@ import {
   Eye,
   GraduationCap,
   Calendar,
-  Save
+  Save,
+  Volume2,
+  Square,
+  GitFork,
+  BarChart3
 } from "lucide-react";
 import {
   LineChart,
@@ -41,10 +45,10 @@ const TIERS = ["All", "Beginner", "Intermediate", "Advanced", "Expert"];
 const MONTHS = ["All", "Month 1", "Month 2", "Month 3"];
 
 const TIER_BADGE = {
-  Beginner: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-  Intermediate: "bg-cyan-500/15 text-cyan-300 border-cyan-500/40",
-  Advanced: "bg-amber-500/15 text-amber-300 border-amber-500/40",
-  Expert: "bg-rose-500/15 text-rose-300 border-rose-500/40"
+  Beginner: "bg-emerald-500/10 text-emerald-300 border-emerald-500/25 rounded-full",
+  Intermediate: "bg-sky-500/10 text-sky-300 border-sky-500/25 rounded-full",
+  Advanced: "bg-amber-500/10 text-amber-300 border-amber-500/25 rounded-full",
+  Expert: "bg-rose-500/10 text-rose-300 border-rose-500/25 rounded-full"
 };
 
 const CURRICULUM = [
@@ -963,15 +967,97 @@ function CategoryIcon({ name }) {
   return <Network className="w-3.5 h-3.5 text-indigo-400" />;
 }
 
-function TopicVisual({ type }) {
+function TopicVisual({ type, title, complexity }) {
+  const [viewMode, setViewMode] = useState("diagram");
   if (!type) return null;
 
+  const miniChartData = [
+    { n: "10", fast: 1, logn: 3, linear: 10, quad: 100 },
+    { n: "25", fast: 1, logn: 5, linear: 25, quad: 625 },
+    { n: "50", fast: 1, logn: 6, linear: 50, quad: 2500 },
+    { n: "100", fast: 1, logn: 7, linear: 100, quad: 10000 }
+  ];
+
   return (
-    <div className="rounded-xl border border-cyan-500/30 bg-[#050914] p-3 overflow-x-auto">
-      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-cyan-400 mb-2">
-        <Eye className="w-3 h-3" />
-        <span>Visual Blueprint</span>
+    <div className="rounded-xl border border-white/10 bg-[#06070c] p-3.5 overflow-x-auto space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-sky-400">
+          <Eye className="w-3 h-3" />
+          <span>Visual Aid</span>
+        </div>
+        <div className="flex items-center gap-1 bg-white/[0.04] p-0.5 rounded-lg border border-white/10">
+          <button
+            type="button"
+            onClick={() => setViewMode("diagram")}
+            className={`px-2 py-0.5 rounded-md text-[10px] font-semibold transition flex items-center gap-1 ${
+              viewMode === "diagram" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <Eye className="w-2.5 h-2.5" />
+            Diagram
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("map")}
+            className={`px-2 py-0.5 rounded-md text-[10px] font-semibold transition flex items-center gap-1 ${
+              viewMode === "map" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <GitFork className="w-2.5 h-2.5" />
+            Concept Map
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("chart")}
+            className={`px-2 py-0.5 rounded-md text-[10px] font-semibold transition flex items-center gap-1 ${
+              viewMode === "chart" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <BarChart3 className="w-2.5 h-2.5" />
+            Chart
+          </button>
+        </div>
       </div>
+
+      {viewMode === "map" ? (
+        <svg viewBox="0 0 460 120" className="w-full h-32 min-w-[340px]">
+          <line x1="230" y1="60" x2="88" y2="28" stroke="#6366f1" strokeWidth="1.5" strokeDasharray="4 3" />
+          <line x1="230" y1="60" x2="372" y2="28" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="4 3" />
+          <line x1="230" y1="60" x2="88" y2="94" stroke="#34d399" strokeWidth="1.5" strokeDasharray="4 3" />
+          <line x1="230" y1="60" x2="372" y2="94" stroke="#fbbf24" strokeWidth="1.5" strokeDasharray="4 3" />
+          <rect x="150" y="42" width="160" height="36" rx="10" fill="#1e1b4b" stroke="#818cf8" strokeWidth="2" />
+          <text x="230" y="64" textAnchor="middle" fill="#fff" fontSize="10" fontWeight="bold" fontFamily="sans-serif">
+            {(title || "CS Concept").slice(0, 24)}
+          </text>
+          <rect x="14" y="12" width="128" height="28" rx="8" fill="#0f172a" stroke="#6366f1" />
+          <text x="78" y="30" textAnchor="middle" fill="#c7d2fe" fontSize="9" fontFamily="monospace">Core Mechanism</text>
+          <rect x="318" y="12" width="128" height="28" rx="8" fill="#0f172a" stroke="#38bdf8" />
+          <text x="382" y="30" textAnchor="middle" fill="#bae6fd" fontSize="9" fontFamily="monospace">Visual Structure</text>
+          <rect x="14" y="80" width="128" height="28" rx="8" fill="#064e3b" stroke="#34d399" />
+          <text x="78" y="98" textAnchor="middle" fill="#6ee7b7" fontSize="9" fontFamily="monospace">
+            {(complexity || "O(1) / O(log n)").slice(0, 20)}
+          </text>
+          <rect x="318" y="80" width="128" height="28" rx="8" fill="#451a03" stroke="#fbbf24" />
+          <text x="382" y="98" textAnchor="middle" fill="#fde68a" fontSize="9" fontFamily="monospace">Real-World Analogy</text>
+        </svg>
+      ) : viewMode === "chart" ? (
+        <div className="relative h-40 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={miniChartData}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
+              <XAxis dataKey="n" stroke="#64748b" tick={{ fill: "#94a3b8", fontSize: 10 }} />
+              <YAxis stroke="#64748b" tick={{ fill: "#94a3b8", fontSize: 10 }} />
+              <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", borderRadius: "8px", fontSize: "11px" }} />
+              <Legend wrapperStyle={{ fontSize: "10px" }} />
+              <Line type="monotone" dataKey="fast" name="O(1)" stroke="#34d399" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="logn" name="O(log n)" stroke="#38bdf8" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="linear" name="O(n)" stroke="#818cf8" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="quad" name="O(n²)" stroke="#fb7185" strokeWidth={2} dot={false} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      ) : (
+        <>
 
       {type === "binary" && (
         <svg viewBox="0 0 460 88" className="w-full h-24 min-w-[340px]">
@@ -1254,6 +1340,8 @@ function TopicVisual({ type }) {
           </text>
         </svg>
       )}
+        </>
+      )}
     </div>
   );
 }
@@ -1261,7 +1349,7 @@ function TopicVisual({ type }) {
 function RichText({ text }) {
   const lines = text.split("\n");
   return (
-    <div className="text-sm text-slate-200 leading-relaxed space-y-1.5">
+    <div className="text-[14px] text-slate-200/95 leading-[1.65] space-y-2">
       {lines.map((line, i) => {
         if (!line.trim()) return <div key={i} className="h-1" />;
         const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
@@ -1379,6 +1467,45 @@ export default function App() {
   const [saveStatus, setSaveStatus] = useState("SAVED");
   const [confirmWipe, setConfirmWipe] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const [aiStatus, setAiStatus] = useState("AUTO");
+  const [autoSpeak, setAutoSpeak] = useState(false);
+  const [speakingId, setSpeakingId] = useState(null);
+
+  const stopSpeech = () => {
+    try {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (e) { /* ignore */ }
+    setSpeakingId(null);
+  };
+
+  const speakMessage = (msg) => {
+    if (!msg || !msg.text) return;
+    try {
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+        showToast("Spoken audio is not supported in this browser");
+        return;
+      }
+      if (speakingId === msg.id) {
+        stopSpeech();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const clean = `${msg.title ? msg.title + ". " : ""}${msg.text}`
+        .replace(/\*\*/g, "")
+        .replace(/`/g, "")
+        .replace(/\n+/g, ". ");
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.rate = 1.02;
+      utter.onend = () => setSpeakingId(null);
+      utter.onerror = () => setSpeakingId(null);
+      setSpeakingId(msg.id);
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      setSpeakingId(null);
+    }
+  };
 
   // Stack & Queue Lab state
   const [stackItems, setStackItems] = useState(["main()", "solve()"]);
@@ -1681,7 +1808,7 @@ export default function App() {
     };
   };
 
-  const handleUserMessage = (text) => {
+  const handleUserMessage = async (text) => {
     const trimmed = text.trim();
     if (!trimmed) return;
     if (trimmed === "Open CS Lab" || trimmed === "Open CS Arena") {
@@ -1693,10 +1820,68 @@ export default function App() {
     setMessages((prev) => [...prev, userMsg]);
     setIsTyping(true);
 
+    const lower = trimmed.toLowerCase();
+    const isBuiltInCommand =
+      lower.startsWith("next:") ||
+      lower.includes("quiz") ||
+      lower.includes("test me") ||
+      lower === "reveal" ||
+      lower === "reveal full explanation";
+
+    if (!isBuiltInCommand) {
+      try {
+        const currentTopic = lastTopicId ? findTopicById(lastTopicId) : null;
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: trimmed,
+            mode,
+            topicTitle: currentTopic?.title || null,
+            history: messages.slice(-6).map((m) => ({
+              role: m.role === "user" ? "user" : "model",
+              text: m.text || ""
+            }))
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.reply) {
+            setAiStatus("GEMINI LIVE");
+            const matched = matchTopic(trimmed);
+            if (matched) {
+              setLastTopicId(matched.id);
+              markTopicCompleted(matched.id);
+            }
+            setIsTyping(false);
+            const aiMsg = {
+              id: `bot-${Date.now()}`,
+              role: "bot",
+              tier: matched?.tier || currentTopic?.tier || "AI",
+              title: data.title || "CSensei AI (Gemini)",
+              visualType: matched?.visualType || currentTopic?.visualType || "graph",
+              complexity: matched?.complexity || currentTopic?.complexity || null,
+              text: data.reply,
+              code: data.code || null,
+              codeLang: data.codeLang || null,
+              followUps: ["Quiz me on this", "Open CS Arena"]
+            };
+            setMessages((prev) => [...prev, aiMsg]);
+            if (autoSpeak) speakMessage(aiMsg);
+            return;
+          }
+        }
+      } catch (e) {
+        /* Fallback to built-in CS engine */
+      }
+      setAiStatus("LOCAL ENGINE");
+    }
+
     setTimeout(() => {
       const botMsg = generateBotResponse(trimmed);
       setIsTyping(false);
       setMessages((prev) => [...prev, botMsg]);
+      if (autoSpeak) speakMessage(botMsg);
     }, 240);
   };
 
@@ -1718,6 +1903,7 @@ export default function App() {
       const botMsg = buildTopicResponse(topic);
       setIsTyping(false);
       setMessages((prev) => [...prev, botMsg]);
+      if (autoSpeak) speakMessage(botMsg);
     }, 240);
   };
 
@@ -1961,116 +2147,116 @@ export default function App() {
   );
 
   return (
-    <div className="bg-[#0b0e1a] text-slate-100 h-[100dvh] overflow-hidden flex flex-col font-mono selection:bg-emerald-400/30 selection:text-emerald-200">
+    <div className="bg-[#09090f] text-slate-100 h-[100dvh] overflow-hidden flex flex-col font-sans selection:bg-indigo-500/30 selection:text-indigo-200">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;700&display=swap');
-        .pixel-font {
-          font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+        body, .font-sans {
+          font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
-        .pixel-grid {
-          background-color: #0b0e1a;
+        code, pre, .font-mono {
+          font-family: 'JetBrains Mono', monospace;
+        }
+        .studio-bg {
+          background-color: #09090f;
           background-image:
-            linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-          background-size: 20px 20px;
+            radial-gradient(ellipse 70% 45% at 50% 0%, rgba(99, 102, 241, 0.12), transparent),
+            radial-gradient(ellipse 50% 40% at 85% 90%, rgba(14, 165, 233, 0.08), transparent);
         }
-        .pixel-box {
-          border: 2px solid #334155;
-          box-shadow: 4px 4px 0px #020617;
+        .glass-card {
+          background: rgba(19, 21, 32, 0.85);
+          backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.32);
         }
-        .pixel-card {
-          border: 2px solid #475569;
-          box-shadow: 4px 4px 0px #020617;
+        .msg-in {
+          animation: msgFadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .pixel-btn {
-          border: 2px solid #a5b4fc;
-          box-shadow: 3px 3px 0px #1e1b4b;
-          transition: transform 0.05s steps(2), box-shadow 0.05s steps(2);
+        @keyframes msgFadeUp {
+          from { opacity: 0; transform: translateY(6px); }
+          to { opacity: 1; transform: translateY(0); }
         }
-        .pixel-btn:active:not(:disabled) {
-          transform: translate(2px, 2px);
-          box-shadow: 1px 1px 0px #1e1b4b;
-        }
-        .pixel-btn-cyan {
-          border: 2px solid #67e8f9;
-          box-shadow: 3px 3px 0px #083344;
-          transition: transform 0.05s steps(2), box-shadow 0.05s steps(2);
-        }
-        .pixel-btn-cyan:active:not(:disabled) {
-          transform: translate(2px, 2px);
-          box-shadow: 1px 1px 0px #083344;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.2); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.35); }
       `}</style>
 
-      {/* Top 8-Bit Game HUD Header */}
-      <header className="h-14 border-b-2 border-indigo-400/50 bg-[#11162b] flex items-center justify-between px-2.5 sm:px-4 shrink-0 z-20">
-        <div className="flex items-center gap-2 min-w-0">
+      {/* Top Glass Header */}
+      <header className="h-14 border-b border-white/10 bg-[#0d0f18]/90 backdrop-blur-md flex items-center justify-between px-3 sm:px-5 shrink-0 z-20">
+        <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={() => setSidebarOpen((v) => !v)}
-            className="lg:hidden p-2 bg-[#1a2240] border-2 border-slate-600 text-cyan-300 hover:border-cyan-400 min-h-[38px] min-w-[38px] flex items-center justify-center"
+            className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition flex items-center justify-center"
             aria-label="Toggle Quest Map"
           >
             <PanelLeft className="w-4 h-4" />
           </button>
-          <div className="w-8 h-8 bg-emerald-400 border-2 border-white flex items-center justify-center shadow-[2px_2px_0px_#020617] shrink-0">
-            <Terminal className="w-4 h-4 text-slate-950 stroke-[2.75]" />
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+            <Terminal className="w-4 h-4 text-white stroke-[2.5]" />
           </div>
           <div className="flex items-center gap-2 min-w-0">
-            <h1 className="pixel-font text-[11px] sm:text-xs tracking-wider text-white truncate">
-              CSENSEI
+            <h1 className="text-sm sm:text-base font-bold tracking-tight text-white truncate">
+              CSensei
             </h1>
-            <span className="hidden sm:inline-flex px-1.5 py-0.5 text-[9px] pixel-font bg-amber-400/20 text-amber-300 border border-amber-400/60">
-              LV{levelInfo.num}
+            <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">
+              Lv.{levelInfo.num} {level}
             </span>
           </div>
         </div>
 
         {/* Mode Switcher */}
-        <div className="flex items-center bg-[#070a14] p-1 border-2 border-slate-700 gap-1">
+        <div className="flex items-center bg-black/40 p-1 rounded-xl border border-white/10 gap-1">
           <button
             type="button"
             onClick={() => setActiveTab("chat")}
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[11px] font-bold transition ${
-              activeTab === "chat" ? "bg-indigo-600 text-white pixel-btn" : "text-slate-400 hover:text-white"
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              activeTab === "chat"
+                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
-            <span className="hidden xs:inline sm:inline">CHAT</span>
+            <span className="hidden xs:inline sm:inline">Tutor Chat</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("lab")}
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[11px] font-bold transition ${
-              activeTab === "lab" ? "bg-cyan-600 text-white pixel-btn-cyan" : "text-slate-400 hover:text-white"
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              activeTab === "lab"
+                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             <FlaskConical className="w-3.5 h-3.5" />
-            <span className="hidden xs:inline sm:inline">ARENA</span>
+            <span className="hidden xs:inline sm:inline">CS Arena</span>
           </button>
         </div>
 
-        {/* HUD Stats & Auto-Save Badge */}
+        {/* HUD Stats & Actions */}
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <div className="hidden xl:flex items-center gap-1 px-2 py-1 bg-[#070a14] border border-emerald-500/40 text-[10px] text-emerald-300">
+          <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-medium text-emerald-300">
             <Save className="w-3 h-3" />
-            <span>{saveStatus}</span>
+            <span>{saveStatus === "SAVED" ? "Saved" : saveStatus}</span>
           </div>
           {streak > 0 && (
-            <div className="flex items-center gap-1 bg-orange-500/20 border-2 border-orange-400/60 px-2 py-1 text-[10px] font-bold text-orange-300">
-              <Flame className="w-3 h-3 text-orange-400" />
-              <span>{streak}x</span>
+            <div className="flex items-center gap-1 bg-orange-500/15 border border-orange-400/30 px-2.5 py-1 rounded-full text-xs font-semibold text-orange-300">
+              <Flame className="w-3.5 h-3.5 text-orange-400" />
+              <span>{streak}</span>
             </div>
           )}
-          <div className="hidden md:flex items-center gap-2 bg-[#070a14] px-2.5 py-1 border-2 border-amber-400/50 text-xs">
+          <div className="hidden md:flex items-center gap-2.5 bg-white/5 px-3 py-1.5 rounded-xl border border-white/10 text-xs">
             <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <div className="flex flex-col min-w-[88px]">
+            <div className="flex flex-col min-w-[92px]">
               <div className="flex items-center justify-between gap-2 text-[10px] leading-none mb-1">
                 <span className="font-bold text-amber-300">{xp} XP</span>
-                <span className="text-slate-300">{level}</span>
+                <span className="text-slate-400">{xpProgressPct}%</span>
               </div>
-              <div className="w-full h-1.5 bg-slate-800 border border-slate-700 overflow-hidden">
-                <div className="h-full bg-amber-400 transition-all duration-300" style={{ width: `${xpProgressPct}%` }} />
+              <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-400 transition-all duration-300"
+                  style={{ width: `${xpProgressPct}%` }}
+                />
               </div>
             </div>
           </div>
@@ -2078,84 +2264,91 @@ export default function App() {
             type="button"
             onClick={handleExportNotes}
             title="Export Study Log (.md)"
-            className="p-2 bg-[#1a2240] border-2 border-slate-600 text-slate-200 hover:border-cyan-400 hover:text-white"
+            className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={handleResetChat}
             title="Clear Chat"
-            className="p-2 bg-[#1a2240] border-2 border-slate-600 text-slate-200 hover:border-rose-400 hover:text-rose-300"
+            className="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-rose-300 hover:border-rose-500/30 hover:bg-rose-500/10 transition"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-4 h-4" />
           </button>
         </div>
       </header>
 
       {/* Mobile Compact XP & Auto-Save Strip */}
-      <div className="md:hidden bg-[#090d1a] border-b-2 border-slate-800 px-3 py-1.5 flex items-center justify-between text-[10px] shrink-0">
+      <div className="md:hidden bg-[#0d0f18] border-b border-white/10 px-3.5 py-1.5 flex items-center justify-between text-[11px] shrink-0">
         <div className="flex items-center gap-2">
-          <span className="text-amber-300 font-bold">LV{levelInfo.num} {level}</span>
-          <span className="text-slate-500">|</span>
-          <span className="text-cyan-300 font-bold">{xp} XP</span>
-          <span className="text-slate-500">|</span>
-          <span className="text-emerald-400">{completedTopics.length}/{totalTopics} Quests</span>
+          <span className="text-indigo-300 font-semibold">Lv.{levelInfo.num} {level}</span>
+          <span className="text-slate-600">•</span>
+          <span className="text-amber-300 font-semibold">{xp} XP</span>
+          <span className="text-slate-600">•</span>
+          <span className="text-emerald-400 font-medium">{completedTopics.length}/{totalTopics}</span>
         </div>
-        <div className="flex items-center gap-1 text-emerald-300">
+        <div className="flex items-center gap-1 text-emerald-400/90">
           <Save className="w-3 h-3" />
-          <span>{saveStatus}</span>
+          <span>{saveStatus === "SAVED" ? "Saved" : saveStatus}</span>
         </div>
       </div>
 
       {/* Main Workspace */}
       <div className="flex-1 flex overflow-hidden relative">
         {sidebarOpen && (
-          <div onClick={() => setSidebarOpen(false)} className="fixed inset-0 bg-black/75 z-20 lg:hidden" />
+          <div
+            onClick={() => setSidebarOpen(false)}
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-20 lg:hidden"
+          />
         )}
 
-        {/* 12-Week Quest Map Sidebar */}
+        {/* 12-Week Curriculum Sidebar */}
         <aside
-          className={`fixed lg:static inset-y-0 left-0 w-72 max-w-[85vw] bg-[#101528] border-r-2 border-slate-700 flex flex-col z-30 transform transition-transform duration-200 ease-out pt-14 lg:pt-0 ${
+          className={`fixed lg:static inset-y-0 left-0 w-72 max-w-[85vw] bg-[#0c0e17] border-r border-white/10 flex flex-col z-30 transform transition-transform duration-200 ease-out pt-14 lg:pt-0 ${
             sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
           }`}
         >
-          <div className="p-3 border-b-2 border-slate-800 bg-[#11162b] space-y-2.5">
+          <div className="p-3.5 border-b border-white/10 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="pixel-font text-[10px] text-amber-300 flex items-center gap-1.5">
+              <span className="text-xs font-bold tracking-wide text-slate-200 flex items-center gap-1.5">
                 <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                3-MONTH MAP
+                3-Month Roadmap
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-emerald-400 font-bold">
+                <span className="text-xs text-emerald-400 font-semibold">
                   {completedTopics.length}/{totalTopics}
                 </span>
-                <button type="button" onClick={() => setSidebarOpen(false)} className="lg:hidden text-slate-400 hover:text-white p-1">
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(false)}
+                  className="lg:hidden text-slate-400 hover:text-white p-1 rounded-lg"
+                >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
-            <div className="w-full h-2.5 bg-[#070a14] border-2 border-slate-700 overflow-hidden">
+            <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
               <div
-                className="h-full bg-emerald-400 transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-300"
                 style={{ width: `${totalTopics ? Math.round((completedTopics.length / totalTopics) * 100) : 0}%` }}
               />
             </div>
 
-            <div className="flex items-center gap-1">
-              <Calendar className="w-3 h-3 text-slate-400 shrink-0 mr-0.5" />
+            <div className="flex items-center gap-1 bg-black/30 p-1 rounded-xl border border-white/5">
+              <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-1.5 mr-0.5" />
               {MONTHS.map((m) => (
                 <button
                   key={m}
                   type="button"
                   onClick={() => setMonthFilter(m)}
-                  className={`flex-1 py-1 text-[10px] font-bold border-2 transition ${
+                  className={`flex-1 py-1 rounded-lg text-[11px] font-semibold transition ${
                     monthFilter === m
-                      ? "bg-cyan-600/30 text-cyan-200 border-cyan-400"
-                      : "bg-[#070a14] text-slate-400 border-slate-800 hover:text-slate-200"
+                      ? "bg-indigo-600 text-white shadow-sm"
+                      : "text-slate-400 hover:text-slate-200"
                   }`}
                 >
-                  {m === "All" ? "ALL" : m.replace("Month ", "M")}
+                  {m === "All" ? "All" : m.replace("Month ", "M")}
                 </button>
               ))}
             </div>
@@ -2166,25 +2359,25 @@ export default function App() {
                   key={tier}
                   type="button"
                   onClick={() => setTierFilter(tier)}
-                  className={`px-2 py-0.5 text-[10px] font-bold border-2 transition ${
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border transition ${
                     tierFilter === tier
-                      ? "bg-indigo-600/40 text-cyan-200 border-indigo-400"
-                      : "bg-[#070a14] text-slate-400 border-slate-800 hover:text-slate-200"
+                      ? "bg-white/15 text-white border-white/25"
+                      : "bg-transparent text-slate-400 border-white/10 hover:text-slate-200"
                   }`}
                 >
-                  {tier === "Intermediate" ? "INT" : tier.slice(0, 3).toUpperCase()}
+                  {tier === "Intermediate" ? "Interm." : tier}
                 </button>
               ))}
             </div>
 
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={topicSearch}
                 onChange={(e) => setTopicSearch(e.target.value)}
-                placeholder="SEARCH 36 QUESTS..."
-                className="w-full bg-[#070a14] border-2 border-slate-700 pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                placeholder="Search 36 lessons..."
+                className="w-full bg-black/40 border border-white/10 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-400/60 transition"
               />
             </div>
           </div>
@@ -2202,14 +2395,14 @@ export default function App() {
 
               return (
                 <div key={group.category}>
-                  <div className="flex items-center justify-between px-1 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
-                    <span className="flex items-center gap-1.5 truncate">
+                  <div className="flex items-center justify-between px-1.5 mb-2 text-[11px] font-semibold text-slate-400">
+                    <span className="flex items-center gap-1.5 truncate text-slate-300">
                       <CategoryIcon name={group.icon} />
                       <span className="truncate">{group.category}</span>
                     </span>
-                    <span className="text-slate-500 shrink-0">{group.month.replace("Month ", "M")}</span>
+                    <span className="text-[10px] text-slate-500 shrink-0">{group.month.replace("Month ", "M")}</span>
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="space-y-1">
                     {filtered.map((topic) => {
                       const isDone = completedTopics.includes(topic.id);
                       const isActive = lastTopicId === topic.id;
@@ -2218,25 +2411,25 @@ export default function App() {
                           key={topic.id}
                           type="button"
                           onClick={() => handleSelectTopic(topic)}
-                          className={`w-full text-left px-2.5 py-2 border-2 transition flex items-start gap-2 ${
+                          className={`w-full text-left px-2.5 py-2 rounded-xl border transition flex items-start gap-2.5 ${
                             isActive
-                              ? "bg-indigo-600/25 border-cyan-400 text-white shadow-[3px_3px_0px_#020617]"
+                              ? "bg-indigo-600/20 border-indigo-400/50 text-white shadow-sm"
                               : isDone
-                              ? "bg-emerald-950/30 border-emerald-500/40 hover:border-emerald-400 text-slate-200"
-                              : "bg-[#0a0f1f] border-slate-800 hover:border-slate-500 text-slate-300"
+                              ? "bg-emerald-500/5 border-emerald-500/20 hover:border-emerald-400/40 text-slate-200"
+                              : "bg-white/[0.02] border-transparent hover:bg-white/[0.05] hover:border-white/10 text-slate-300"
                           }`}
                         >
                           <span className={`mt-0.5 shrink-0 ${isDone ? "text-emerald-400" : "text-slate-600"}`}>
                             {isDone ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="flex items-center justify-between gap-1">
-                              <span className="text-xs font-bold leading-snug truncate">{topic.title}</span>
-                              <span className={`text-[9px] font-bold px-1 py-0.5 border shrink-0 ${TIER_BADGE[topic.tier]}`}>
-                                {topic.tier.slice(0, 3).toUpperCase()}
+                            <span className="flex items-center justify-between gap-1.5">
+                              <span className="text-xs font-semibold leading-snug truncate">{topic.title}</span>
+                              <span className={`text-[9px] font-semibold px-1.5 py-0.5 border shrink-0 ${TIER_BADGE[topic.tier]}`}>
+                                {topic.tier.slice(0, 3)}
                               </span>
                             </span>
-                            <span className="block text-[10px] text-slate-400 truncate mt-0.5">{topic.summary}</span>
+                            <span className="block text-[11px] text-slate-400/80 truncate mt-0.5">{topic.summary}</span>
                           </span>
                         </button>
                       );
@@ -2247,197 +2440,275 @@ export default function App() {
             })}
           </div>
 
-          <div className="p-3 border-t-2 border-slate-800 bg-[#080c17] text-[11px] space-y-2">
-            <div className="flex items-center justify-between text-slate-400">
-              <span>ACCURACY</span>
-              <span className="text-emerald-400 font-bold">
-                {quizTotal > 0 ? `${Math.round((quizCorrect / quizTotal) * 100)}% (${quizCorrect}/${quizTotal})` : "--"}
+          <div className="p-3 border-t border-white/10 bg-[#090b12] text-xs space-y-2">
+            <div className="flex items-center justify-between text-slate-400 text-[11px]">
+              <span>Quiz Accuracy</span>
+              <span className="text-emerald-400 font-semibold">
+                {quizTotal > 0 ? `${Math.round((quizCorrect / quizTotal) * 100)}% (${quizCorrect}/${quizTotal})` : "—"}
               </span>
             </div>
             {!confirmWipe ? (
               <button
                 type="button"
                 onClick={() => setConfirmWipe(true)}
-                className="w-full py-1 text-[10px] text-slate-400 hover:text-rose-300 border border-slate-800 hover:border-rose-500/50 transition"
+                className="w-full py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-rose-300 bg-white/[0.03] hover:bg-rose-500/10 border border-white/10 hover:border-rose-500/30 transition"
               >
-                WIPE AUTO-SAVED PROGRESS
+                Reset Saved Progress
               </button>
             ) : (
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={handleWipeProgress}
-                  className="flex-1 py-1 bg-rose-600 text-white text-[10px] font-bold border border-rose-400"
+                  className="flex-1 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-semibold transition"
                 >
-                  CONFIRM WIPE
+                  Confirm Reset
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmWipe(false)}
-                  className="flex-1 py-1 bg-slate-800 text-slate-300 text-[10px] border border-slate-600"
+                  className="flex-1 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 text-[11px] transition"
                 >
-                  CANCEL
+                  Cancel
                 </button>
               </div>
             )}
           </div>
         </aside>
 
-        {/* Center Arena */}
-        <main className="flex-1 flex flex-col min-w-0 pixel-grid relative overflow-hidden">
+        {/* Center Workspace */}
+        <main className="flex-1 flex flex-col min-w-0 studio-bg relative overflow-hidden">
           {activeTab === "chat" ? (
             <section className="flex-1 flex flex-col h-full overflow-hidden">
-              <div className="px-2.5 sm:px-5 py-2 border-b-2 border-slate-800 bg-[#11162b]/90 flex items-center justify-between gap-2 overflow-x-auto shrink-0">
+              {/* Sub-header: Teaching Stance & AI Status */}
+              <div className="px-3 sm:px-6 py-2 border-b border-white/10 bg-[#0d0f18]/60 backdrop-blur-sm flex items-center justify-between gap-2 overflow-x-auto shrink-0">
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[10px] text-slate-400 mr-1 hidden sm:inline">STANCE:</span>
+                  <span className="text-[11px] text-slate-400 mr-1 hidden sm:inline">Mode:</span>
                   {[
-                    ["tutor", "VISUAL"],
-                    ["socratic", "SOCRATIC"],
-                    ["code", "CODE"],
-                    ["quiz", "QUIZ"]
+                    ["tutor", "Visual"],
+                    ["socratic", "Socratic"],
+                    ["code", "Code"],
+                    ["quiz", "Quiz"]
                   ].map(([id, label]) => (
                     <button
                       key={id}
                       type="button"
                       onClick={() => setMode(id)}
-                      className={`px-2.5 py-1 text-[11px] font-bold border-2 transition ${
+                      className={`px-3 py-1 rounded-full text-xs font-semibold border transition ${
                         mode === id
-                          ? "bg-indigo-600 text-white border-cyan-400 shadow-[2px_2px_0px_#020617]"
-                          : "bg-[#0a0f1f] text-slate-400 hover:text-slate-200 border-slate-700"
+                          ? "bg-indigo-600/25 text-indigo-200 border-indigo-400/50"
+                          : "bg-white/[0.03] text-slate-400 hover:text-slate-200 border-white/10"
                       }`}
                     >
                       {label}
                     </button>
                   ))}
                 </div>
-                <div className="text-[10px] text-slate-400 hidden md:block shrink-0">{MODE_HINTS[mode]}</div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (autoSpeak) stopSpeech();
+                      setAutoSpeak((v) => !v);
+                    }}
+                    title="Combine visual aids with spoken lecture"
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border transition ${
+                      autoSpeak
+                        ? "bg-amber-500/15 text-amber-300 border-amber-400/40"
+                        : "bg-white/[0.03] text-slate-400 hover:text-slate-200 border-white/10"
+                    }`}
+                  >
+                    <Volume2 className="w-3 h-3" />
+                    <span>{autoSpeak ? "Audio Lecture: ON" : "Audio Lecture"}</span>
+                  </button>
+                  <span
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                      aiStatus === "GEMINI LIVE"
+                        ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
+                        : "bg-white/5 text-slate-300 border-white/10"
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        aiStatus === "GEMINI LIVE" ? "bg-emerald-400 animate-pulse" : "bg-sky-400"
+                      }`}
+                    />
+                    {aiStatus === "GEMINI LIVE" ? "Gemini Live" : "AI Ready"}
+                  </span>
+                  <span className="text-[11px] text-slate-400 hidden md:inline">{MODE_HINTS[mode]}</span>
+                </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-4">
-                {messages.map((msg) => (
-                  <div key={msg.id} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                    {msg.role === "user" ? (
-                      <div className="max-w-[88%] sm:max-w-xl bg-indigo-600 border-2 border-indigo-300 text-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold shadow-[3px_3px_0px_#020617]">
-                        {msg.text}
-                      </div>
-                    ) : (
-                      <div className="max-w-[98%] sm:max-w-2xl w-full bg-[#11162b] pixel-card p-3.5 sm:p-4 space-y-3 relative">
-                        <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                          {msg.title && (
-                            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
-                              {msg.quiz ? <Swords className="w-3.5 h-3.5 text-amber-400 shrink-0" /> : <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />}
-                              <span className="truncate">{msg.title}</span>
-                            </div>
-                          )}
-                          {msg.tier && (
-                            <span className={`text-[9px] font-bold px-2 py-0.5 border shrink-0 ${TIER_BADGE[msg.tier] || TIER_BADGE.Beginner}`}>
-                              {msg.tier.toUpperCase()}
-                            </span>
-                          )}
+              {/* Chat Feed */}
+              <div className="flex-1 overflow-y-auto px-3 sm:px-6 py-5 space-y-5">
+                <div className="max-w-3xl mx-auto space-y-5">
+                  {messages.map((msg) => (
+                    <div key={msg.id} className={`msg-in flex ${msg.role === "user" ? "justify-end" : "justify-start items-start gap-3"}`}>
+                      {msg.role === "user" ? (
+                        <div className="max-w-[85%] sm:max-w-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white px-4 py-2.5 rounded-2xl rounded-tr-sm text-sm font-medium shadow-lg shadow-indigo-950/40">
+                          {msg.text}
                         </div>
-
-                        {msg.visualType && <TopicVisual type={msg.visualType} />}
-                        {msg.text && <RichText text={msg.text} />}
-
-                        {msg.code && (
-                          <div className="border-2 border-slate-700 bg-[#050811]">
-                            <div className="flex items-center justify-between px-3 py-1.5 bg-[#0e1324] border-b border-slate-800 text-[11px] text-slate-400">
-                              <span className="text-emerald-300 font-bold">{msg.codeLang || "CODE"}</span>
-                              <button type="button" onClick={() => copyCode(msg.code)} className="flex items-center gap-1 hover:text-white transition">
-                                <Copy className="w-3 h-3" />
-                                <span>COPY</span>
-                              </button>
-                            </div>
-                            <pre className="p-3 text-xs text-slate-200 overflow-x-auto leading-relaxed">
-                              <code>{msg.code}</code>
-                            </pre>
+                      ) : (
+                        <>
+                          <div className="hidden sm:flex w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 border border-indigo-400/30 items-center justify-center shrink-0 mt-0.5">
+                            <Sparkles className="w-4 h-4 text-indigo-300" />
                           </div>
-                        )}
+                          <div className="flex-1 min-w-0 glass-card rounded-2xl rounded-tl-sm p-4 sm:p-5 space-y-3.5">
+                            {(msg.title || msg.tier) && (
+                              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+                                {msg.title && (
+                                  <div className="flex items-center gap-2 text-sm font-bold text-white min-w-0">
+                                    {msg.quiz ? (
+                                      <Swords className="w-4 h-4 text-amber-400 shrink-0" />
+                                    ) : (
+                                      <Sparkles className="w-4 h-4 text-indigo-400 shrink-0 sm:hidden" />
+                                    )}
+                                    <span className="truncate">{msg.title}</span>
+                                  </div>
+                                )}
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                  {msg.text && (
+                                    <button
+                                      type="button"
+                                      onClick={() => speakMessage(msg)}
+                                      title="Listen to spoken lecture"
+                                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border transition ${
+                                        speakingId === msg.id
+                                          ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
+                                          : "bg-white/5 text-slate-400 hover:text-white border-white/10"
+                                      }`}
+                                    >
+                                      {speakingId === msg.id ? <Square className="w-2.5 h-2.5" /> : <Volume2 className="w-3 h-3" />}
+                                      <span>{speakingId === msg.id ? "Stop" : "Listen"}</span>
+                                    </button>
+                                  )}
+                                  {msg.tier && (
+                                    <span className={`text-[10px] font-semibold px-2 py-0.5 border shrink-0 ${TIER_BADGE[msg.tier] || TIER_BADGE.Beginner}`}>
+                                      {msg.tier}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            )}
 
-                        {msg.quiz && (
-                          <div className="space-y-2 pt-1">
-                            {msg.quiz.options.map((opt, idx) => {
-                              const answered = msg.selectedOption !== null;
-                              const isCorrect = idx === msg.quiz.correct;
-                              const isChosen = idx === msg.selectedOption;
-                              const letter = ["A", "B", "C", "D"][idx] || idx + 1;
-                              let cls = "bg-[#090d1a] hover:bg-[#1a2240] hover:border-cyan-400 border-slate-700 text-slate-200";
-                              if (answered) {
-                                if (isCorrect) cls = "border-emerald-400 bg-emerald-500/20 text-emerald-200";
-                                else if (isChosen) cls = "border-rose-500 bg-rose-500/20 text-rose-200";
-                              }
-                              return (
-                                <button
-                                  key={idx}
-                                  type="button"
-                                  disabled={answered}
-                                  onClick={() => handleAnswerQuiz(msg.id, idx)}
-                                  className={`w-full text-left px-3 py-2.5 border-2 text-xs transition flex items-center gap-2.5 min-h-[42px] ${cls}`}
-                                >
-                                  <span className="w-6 h-6 bg-[#141b33] border border-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 text-cyan-300">
-                                    {letter}
-                                  </span>
-                                  <span>{opt}</span>
-                                </button>
-                              );
-                            })}
-                            {msg.selectedOption !== null && (
-                              <div
-                                className={`text-xs p-3 border-2 ${
-                                  msg.selectedOption === msg.quiz.correct
-                                    ? "border-emerald-400 bg-emerald-500/15 text-emerald-200"
-                                    : "border-rose-400 bg-rose-500/15 text-rose-200"
-                                }`}
-                              >
-                                <strong>
-                                  {msg.selectedOption === msg.quiz.correct ? "CRITICAL HIT! +25 XP — " : "MISS! "}
-                                </strong>
-                                {msg.quiz.explanation}
+                            {msg.visualType && (
+                              <TopicVisual
+                                type={msg.visualType}
+                                title={msg.title}
+                                complexity={msg.complexity}
+                              />
+                            )}
+                            {msg.text && <RichText text={msg.text} />}
+
+                            {msg.code && (
+                              <div className="rounded-xl border border-white/10 bg-[#06070c] overflow-hidden">
+                                <div className="flex items-center justify-between px-3.5 py-2 bg-white/[0.03] border-b border-white/10 text-[11px] text-slate-400">
+                                  <span className="text-sky-300 font-mono font-semibold">{msg.codeLang || "Code"}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => copyCode(msg.code)}
+                                    className="flex items-center gap-1.5 px-2 py-0.5 rounded-md hover:bg-white/10 hover:text-white transition"
+                                  >
+                                    <Copy className="w-3 h-3" />
+                                    <span>Copy</span>
+                                  </button>
+                                </div>
+                                <pre className="p-3.5 text-xs text-slate-200 overflow-x-auto leading-relaxed font-mono">
+                                  <code>{msg.code}</code>
+                                </pre>
+                              </div>
+                            )}
+
+                            {msg.quiz && (
+                              <div className="space-y-2 pt-1">
+                                {msg.quiz.options.map((opt, idx) => {
+                                  const answered = msg.selectedOption !== null;
+                                  const isCorrect = idx === msg.quiz.correct;
+                                  const isChosen = idx === msg.selectedOption;
+                                  const letter = ["A", "B", "C", "D"][idx] || idx + 1;
+                                  let cls = "bg-white/[0.03] hover:bg-white/[0.08] hover:border-indigo-400/50 border-white/10 text-slate-200";
+                                  if (answered) {
+                                    if (isCorrect) cls = "border-emerald-400/60 bg-emerald-500/15 text-emerald-200";
+                                    else if (isChosen) cls = "border-rose-500/60 bg-rose-500/15 text-rose-200";
+                                  }
+                                  return (
+                                    <button
+                                      key={idx}
+                                      type="button"
+                                      disabled={answered}
+                                      onClick={() => handleAnswerQuiz(msg.id, idx)}
+                                      className={`w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-center gap-3 min-h-[44px] ${cls}`}
+                                    >
+                                      <span className="w-6 h-6 rounded-lg bg-white/10 font-mono font-bold text-xs flex items-center justify-center shrink-0 text-indigo-300">
+                                        {letter}
+                                      </span>
+                                      <span>{opt}</span>
+                                    </button>
+                                  );
+                                })}
+                                {msg.selectedOption !== null && (
+                                  <div
+                                    className={`text-xs sm:text-sm p-3.5 rounded-xl border ${
+                                      msg.selectedOption === msg.quiz.correct
+                                        ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-200"
+                                        : "border-rose-400/40 bg-rose-500/10 text-rose-200"
+                                    }`}
+                                  >
+                                    <strong>
+                                      {msg.selectedOption === msg.quiz.correct ? "Correct! +25 XP — " : "Not quite — "}
+                                    </strong>
+                                    {msg.quiz.explanation}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+
+                            {msg.followUps && msg.followUps.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5 pt-1">
+                                {msg.followUps.map((label) => (
+                                  <button
+                                    key={label}
+                                    type="button"
+                                    onClick={() => handleUserMessage(label)}
+                                    className="px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-indigo-600/30 border border-white/10 hover:border-indigo-400/50 text-xs font-medium text-slate-200 hover:text-white transition"
+                                  >
+                                    {label}
+                                  </button>
+                                ))}
                               </div>
                             )}
                           </div>
-                        )}
-
-                        {msg.followUps && msg.followUps.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {msg.followUps.map((label) => (
-                              <button
-                                key={label}
-                                type="button"
-                                onClick={() => handleUserMessage(label)}
-                                className="px-2.5 py-1.5 bg-[#1a2240] hover:bg-indigo-600 border-2 border-slate-600 hover:border-cyan-400 text-[11px] font-bold text-slate-200 hover:text-white transition"
-                              >
-                                {label}
-                              </button>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                ))}
-
-                {isTyping && (
-                  <div className="flex justify-start">
-                    <div className="bg-[#11162b] border-2 border-slate-700 px-4 py-3 flex items-center gap-1.5">
-                      <span className="w-2 h-2 bg-cyan-400 animate-bounce" />
-                      <span className="w-2 h-2 bg-cyan-400 animate-bounce" style={{ animationDelay: "0.15s" }} />
-                      <span className="w-2 h-2 bg-cyan-400 animate-bounce" style={{ animationDelay: "0.3s" }} />
+                        </>
+                      )}
                     </div>
-                  </div>
-                )}
-                <div ref={chatEndRef} />
+                  ))}
+
+                  {isTyping && (
+                    <div className="flex justify-start items-center gap-3">
+                      <div className="hidden sm:flex w-8 h-8 rounded-xl bg-indigo-500/15 border border-indigo-400/30 items-center justify-center shrink-0">
+                        <Sparkles className="w-4 h-4 text-indigo-300 animate-pulse" />
+                      </div>
+                      <div className="glass-card rounded-2xl px-4 py-3 flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce" />
+                        <span className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce" style={{ animationDelay: "0.15s" }} />
+                        <span className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce" style={{ animationDelay: "0.3s" }} />
+                      </div>
+                    </div>
+                  )}
+                  <div ref={chatEndRef} />
+                </div>
               </div>
 
-              <div className="border-t-2 border-slate-800 bg-[#11162b] p-2.5 sm:p-4 shrink-0">
-                <div className="max-w-4xl mx-auto">
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-1">
+              {/* Floating Modern Composer */}
+              <div className="px-3 sm:px-6 pb-3 sm:pb-5 pt-2 shrink-0 bg-gradient-to-t from-[#09090f] via-[#09090f]/95 to-transparent">
+                <div className="max-w-3xl mx-auto space-y-2">
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
                     {QUICK_PROMPTS.map((prompt) => (
                       <button
                         key={prompt}
                         type="button"
                         onClick={() => handleUserMessage(prompt)}
-                        className="px-2.5 py-1 bg-[#1a2240] hover:bg-indigo-600 border border-slate-600 hover:border-cyan-400 text-[11px] font-bold text-slate-200 whitespace-nowrap transition shrink-0"
+                        className="px-3 py-1 rounded-full bg-white/[0.04] hover:bg-indigo-600/25 border border-white/10 hover:border-indigo-400/40 text-[11px] font-medium text-slate-300 hover:text-white whitespace-nowrap transition shrink-0"
                       >
                         {prompt}
                       </button>
@@ -2449,7 +2720,7 @@ export default function App() {
                       handleUserMessage(chatInput);
                       setChatInput("");
                     }}
-                    className="flex items-end gap-2"
+                    className="flex items-end gap-2 bg-[#131520] border border-white/15 focus-within:border-indigo-400/60 focus-within:ring-2 focus-within:ring-indigo-500/20 rounded-2xl p-2 shadow-xl transition"
                   >
                     <textarea
                       rows={1}
@@ -2462,11 +2733,14 @@ export default function App() {
                           setChatInput("");
                         }
                       }}
-                      placeholder="Ask CSensei or type 'quiz me'..."
-                      className="flex-1 bg-[#070a14] border-2 border-slate-700 px-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 resize-none max-h-28 leading-relaxed"
+                      placeholder="Ask CSensei anything about CS, or type 'quiz me'..."
+                      className="flex-1 bg-transparent px-2.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none resize-none max-h-28 leading-relaxed"
                     />
-                    <button type="submit" className="h-10 sm:h-11 px-3.5 sm:px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 pixel-btn shrink-0">
-                      <span className="hidden sm:inline">SEND</span>
+                    <button
+                      type="submit"
+                      className="h-10 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-indigo-600/25 transition shrink-0"
+                    >
+                      <span className="hidden sm:inline">Send</span>
                       <Send className="w-4 h-4" />
                     </button>
                   </form>
@@ -2477,30 +2751,32 @@ export default function App() {
             /* CS ARENA VIEW */
             <section className="flex-1 flex flex-col h-full overflow-y-auto p-3 sm:p-6">
               <div className="max-w-5xl mx-auto w-full space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-slate-800 pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                   <div>
-                    <h2 className="pixel-font text-xs sm:text-sm text-cyan-300 flex items-center gap-2">
-                      <GraduationCap className="w-5 h-5 text-amber-400" />
-                      CS TRAINING ARENA
+                    <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                      <GraduationCap className="w-5 h-5 text-sky-400" />
+                      CS Training Arena
                     </h2>
-                    <p className="text-xs text-slate-400 mt-1">
-                      5 interactive visual sandboxes for mobile &amp; desktop.
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      Interactive sandboxes for algorithms, trees, Big-O, binary, and memory structures.
                     </p>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-[#070a14] p-1 border-2 border-slate-700 overflow-x-auto">
+                  <div className="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10 overflow-x-auto">
                     {[
-                      ["sorting", "SORTING"],
-                      ["bst", "BST TREE"],
-                      ["bigo", "BIG-O"],
-                      ["binary", "8-BIT"],
-                      ["stackqueue", "STACK/QUEUE"]
+                      ["sorting", "Sorting"],
+                      ["bst", "BST Tree"],
+                      ["bigo", "Big-O"],
+                      ["binary", "8-Bit"],
+                      ["stackqueue", "Stack / Queue"]
                     ].map(([id, label]) => (
                       <button
                         key={id}
                         type="button"
                         onClick={() => setActiveLab(id)}
-                        className={`px-2.5 py-1.5 text-[11px] font-bold whitespace-nowrap transition ${
-                          activeLab === id ? "bg-cyan-600 text-white pixel-btn-cyan" : "text-slate-300 hover:text-white"
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
+                          activeLab === id
+                            ? "bg-sky-600 text-white shadow-sm"
+                            : "text-slate-400 hover:text-white"
                         }`}
                       >
                         {label}
@@ -2511,21 +2787,21 @@ export default function App() {
 
                 {/* Sorting Visualizer */}
                 {activeLab === "sorting" && (
-                  <div className="bg-[#11162b] pixel-box p-3.5 sm:p-6 space-y-4">
+                  <div className="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <select
                           value={sortAlgo}
                           onChange={(e) => setSortAlgo(e.target.value)}
                           disabled={sortingRunning}
-                          className="bg-[#070a14] border-2 border-slate-700 px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-400"
+                          className="bg-black/40 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-400"
                         >
                           <option value="bubble">Bubble Sort — O(n²)</option>
                           <option value="selection">Selection Sort — O(n²)</option>
                           <option value="insertion">Insertion Sort — O(n²)</option>
                           <option value="quick">Quick Sort — O(n log n)</option>
                         </select>
-                        <div className="flex items-center gap-2 bg-[#070a14] border border-slate-700 px-2.5 py-1.5 text-xs">
+                        <div className="flex items-center gap-2 bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 text-xs">
                           <span className="text-slate-400">Size:</span>
                           <input
                             type="range"
@@ -2538,11 +2814,11 @@ export default function App() {
                               setSortSize(sz);
                               shuffleSortArray(sz);
                             }}
-                            className="w-16 sm:w-20 accent-cyan-400"
+                            className="w-16 sm:w-20 accent-sky-400"
                           />
-                          <span className="text-cyan-300 w-5">{sortSize}</span>
+                          <span className="text-sky-300 font-mono w-5">{sortSize}</span>
                         </div>
-                        <div className="flex items-center gap-2 bg-[#070a14] border border-slate-700 px-2.5 py-1.5 text-xs">
+                        <div className="flex items-center gap-2 bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 text-xs">
                           <span className="text-slate-400">Speed:</span>
                           <input
                             type="range"
@@ -2550,43 +2826,53 @@ export default function App() {
                             max={200}
                             value={sortSpeed}
                             onChange={(e) => setSortSpeed(parseInt(e.target.value, 10))}
-                            className="w-16 sm:w-20 accent-cyan-400"
+                            className="w-16 sm:w-20 accent-sky-400"
                           />
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <button type="button" disabled={sortingRunning} onClick={() => shuffleSortArray(sortSize)} className="px-3 py-1.5 bg-[#1a2240] hover:bg-slate-700 border-2 border-slate-600 disabled:opacity-50 text-xs font-bold text-slate-200">
-                          SHUFFLE
+                        <button
+                          type="button"
+                          disabled={sortingRunning}
+                          onClick={() => shuffleSortArray(sortSize)}
+                          className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 disabled:opacity-50 text-xs font-semibold text-slate-200 transition"
+                        >
+                          Shuffle
                         </button>
-                        <button type="button" disabled={sortingRunning} onClick={runSort} className="px-3.5 py-1.5 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-xs font-bold text-white pixel-btn-cyan">
-                          RUN SORT
+                        <button
+                          type="button"
+                          disabled={sortingRunning}
+                          onClick={runSort}
+                          className="px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-xs font-semibold text-white shadow-md shadow-sky-600/25 transition"
+                        >
+                          Run Sort
                         </button>
                       </div>
                     </div>
 
-                    <div className="h-56 sm:h-64 bg-[#050811] border-2 border-slate-700 p-3 flex items-end justify-center gap-1">
+                    <div className="h-56 sm:h-64 bg-[#06070c] border border-white/10 rounded-xl p-3 flex items-end justify-center gap-1">
                       {sortArray.map((val, idx) => {
                         let color = "bg-indigo-500";
                         if (sortedIndices.includes(idx)) color = "bg-emerald-400";
                         else if (comparingIndices.includes(idx)) color = "bg-amber-400";
-                        return <div key={idx} className={`flex-1 transition-all duration-75 ${color}`} style={{ height: `${val}%` }} />;
+                        return <div key={idx} className={`flex-1 rounded-t-sm transition-all duration-75 ${color}`} style={{ height: `${val}%` }} />;
                       })}
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
                       <div className="flex items-center gap-3">
-                        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 bg-indigo-500 inline-block" /> Unsorted</span>
-                        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 bg-amber-400 inline-block" /> Comparing</span>
-                        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 bg-emerald-400 inline-block" /> Sorted</span>
+                        <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-indigo-500 inline-block" /> Unsorted</span>
+                        <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block" /> Comparing</span>
+                        <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block" /> Sorted</span>
                       </div>
-                      <div className="text-cyan-300 font-bold">CMP: {sortStats.comparisons} | SWP: {sortStats.swaps}</div>
+                      <div className="text-sky-300 font-mono font-semibold">CMP: {sortStats.comparisons} | SWP: {sortStats.swaps}</div>
                     </div>
                   </div>
                 )}
 
                 {/* BST Visualizer */}
                 {activeLab === "bst" && (
-                  <div className="bg-[#11162b] pixel-box p-3.5 sm:p-6 space-y-4">
+                  <div className="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <input
@@ -2596,13 +2882,21 @@ export default function App() {
                           value={bstInput}
                           onChange={(e) => setBstInput(e.target.value)}
                           placeholder="1-99"
-                          className="w-20 sm:w-24 bg-[#070a14] border-2 border-slate-700 px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-400"
+                          className="w-20 sm:w-24 bg-black/40 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-400"
                         />
-                        <button type="button" onClick={handleBstInsert} className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white pixel-btn">
-                          INSERT
+                        <button
+                          type="button"
+                          onClick={handleBstInsert}
+                          className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
+                        >
+                          Insert
                         </button>
-                        <button type="button" onClick={handleBstSearch} className="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-xs font-bold text-white pixel-btn-cyan">
-                          SEARCH
+                        <button
+                          type="button"
+                          onClick={handleBstSearch}
+                          className="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white transition"
+                        >
+                          Search
                         </button>
                       </div>
                       <div className="flex items-center gap-2">
@@ -2614,9 +2908,9 @@ export default function App() {
                             setBstFound(null);
                             setBstStatus("Loaded balanced sample BST.");
                           }}
-                          className="px-3 py-1.5 bg-[#1a2240] hover:bg-slate-700 border-2 border-slate-600 text-xs font-bold text-slate-200"
+                          className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition"
                         >
-                          SAMPLE
+                          Sample
                         </button>
                         <button
                           type="button"
@@ -2626,14 +2920,14 @@ export default function App() {
                             setBstFound(null);
                             setBstStatus("Tree cleared.");
                           }}
-                          className="px-3 py-1.5 bg-[#1a2240] hover:bg-rose-900/60 border-2 border-slate-600 text-xs font-bold text-slate-200"
+                          className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/15 text-xs font-semibold text-slate-200 transition"
                         >
-                          CLEAR
+                          Clear
                         </button>
                       </div>
                     </div>
 
-                    <div className="bg-[#050811] border-2 border-slate-700 p-2 overflow-x-auto">
+                    <div className="bg-[#06070c] border border-white/10 rounded-xl p-2 overflow-x-auto">
                       <svg viewBox="0 0 700 300" className="w-full h-64 sm:h-72 min-w-[460px]">
                         {bstLayout.edges.map((e, i) => (
                           <line key={i} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke="#475569" strokeWidth="2.5" />
@@ -2662,33 +2956,33 @@ export default function App() {
 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="text-slate-300">{bstStatus}</span>
-                      <span className="text-cyan-300 font-bold">In-Order: [{bstLayout.inorder.join(", ")}]</span>
+                      <span className="text-sky-300 font-mono font-semibold">In-Order: [{bstLayout.inorder.join(", ")}]</span>
                     </div>
                   </div>
                 )}
 
                 {/* Big-O Curves */}
                 {activeLab === "bigo" && (
-                  <div className="bg-[#11162b] pixel-box p-3.5 sm:p-6 space-y-4">
+                  <div className="glass-card rounded-2xl p-4 sm:p-6 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <h3 className="text-sm font-bold text-white">Asymptotic Growth Comparison</h3>
-                        <p className="text-xs text-slate-400">Adjust input size <span className="text-cyan-300">n</span> to compare operation counts.</p>
+                        <p className="text-xs text-slate-400">Adjust input size <span className="text-sky-300">n</span> to compare operation counts.</p>
                       </div>
-                      <div className="flex items-center gap-2 bg-[#070a14] border border-slate-700 px-3 py-1.5 text-xs">
+                      <div className="flex items-center gap-2 bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 text-xs">
                         <span className="text-slate-400">Max n:</span>
                         <input type="range" min={10} max={100} value={bigoMaxN} onChange={(e) => setBigoMaxN(parseInt(e.target.value, 10))} className="w-24 sm:w-28 accent-indigo-400" />
-                        <span className="text-indigo-300 w-7">{bigoMaxN}</span>
+                        <span className="text-indigo-300 font-mono w-7">{bigoMaxN}</span>
                       </div>
                     </div>
 
-                    <div className="relative h-64 sm:h-72 bg-[#050811] border-2 border-slate-700 p-2">
+                    <div className="relative h-64 sm:h-72 bg-[#06070c] border border-white/10 rounded-xl p-2">
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={bigoData}>
                           <CartesianGrid strokeDasharray="3 3" stroke="rgba(51,65,85,0.5)" />
                           <XAxis dataKey="n" stroke="#64748b" tick={{ fill: "#94a3b8", fontSize: 11 }} />
                           <YAxis stroke="#64748b" tick={{ fill: "#94a3b8", fontSize: 11 }} />
-                          <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#475569", fontSize: "12px" }} />
+                          <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#475569", borderRadius: "10px", fontSize: "12px" }} />
                           <Legend wrapperStyle={{ fontSize: "11px" }} />
                           <Line type="monotone" dataKey="O(1)" stroke="#34d399" strokeWidth={2} dot={false} />
                           <Line type="monotone" dataKey="O(log n)" stroke="#22d3ee" strokeWidth={2} dot={false} />
@@ -2703,14 +2997,14 @@ export default function App() {
 
                 {/* 8-Bit Binary Sandbox */}
                 {activeLab === "binary" && (
-                  <div className="bg-[#11162b] pixel-box p-3.5 sm:p-6 space-y-5">
+                  <div className="glass-card rounded-2xl p-4 sm:p-6 space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <h3 className="text-sm font-bold text-white">Interactive 8-Bit Register</h3>
                         <p className="text-xs text-slate-400">Tap any bit to flip 0 ↔ 1.</p>
                       </div>
-                      <button type="button" onClick={() => setBits([0, 0, 0, 0, 0, 0, 0, 0])} className="px-3 py-1.5 bg-[#1a2240] hover:bg-slate-700 border-2 border-slate-600 text-xs font-bold text-slate-200">
-                        RESET 0x00
+                      <button type="button" onClick={() => setBits([0, 0, 0, 0, 0, 0, 0, 0])} className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition">
+                        Reset 0x00
                       </button>
                     </div>
 
@@ -2722,29 +3016,31 @@ export default function App() {
                             key={idx}
                             type="button"
                             onClick={() => setBits((prev) => prev.map((v, i) => (i === idx ? (v ? 0 : 1) : v)))}
-                            className={`p-2.5 sm:p-3 border-2 flex flex-col items-center gap-1 transition ${
-                              b ? "bg-cyan-950/70 border-cyan-400 text-cyan-200 shadow-[3px_3px_0px_#083344]" : "bg-[#070a14] border-slate-700 text-slate-500 hover:border-slate-500"
+                            className={`p-3 rounded-xl border flex flex-col items-center gap-1 transition ${
+                              b
+                                ? "bg-sky-500/15 border-sky-400/60 text-sky-200 shadow-lg shadow-sky-900/30"
+                                : "bg-black/40 border-white/10 text-slate-500 hover:border-white/25"
                             }`}
                           >
-                            <span className="text-[10px]">2^{7 - idx} ({weight})</span>
-                            <span className="text-xl sm:text-2xl font-bold">{b}</span>
+                            <span className="text-[10px] font-mono">2^{7 - idx} ({weight})</span>
+                            <span className="text-xl sm:text-2xl font-mono font-bold">{b}</span>
                           </button>
                         );
                       })}
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
-                      <div className="bg-[#070a14] border-2 border-slate-700 p-2.5">
-                        <div className="text-[10px] text-slate-400">DEC</div>
-                        <div className="text-lg sm:text-xl font-bold text-emerald-400">{decimalVal}</div>
+                    <div className="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
+                      <div className="bg-black/40 border border-white/10 rounded-xl p-3">
+                        <div className="text-[10px] text-slate-400 uppercase tracking-wider">Decimal</div>
+                        <div className="text-lg sm:text-xl font-mono font-bold text-emerald-400 mt-0.5">{decimalVal}</div>
                       </div>
-                      <div className="bg-[#070a14] border-2 border-slate-700 p-2.5">
-                        <div className="text-[10px] text-slate-400">HEX</div>
-                        <div className="text-lg sm:text-xl font-bold text-cyan-300">0x{decimalVal.toString(16).toUpperCase().padStart(2, "0")}</div>
+                      <div className="bg-black/40 border border-white/10 rounded-xl p-3">
+                        <div className="text-[10px] text-slate-400 uppercase tracking-wider">Hex</div>
+                        <div className="text-lg sm:text-xl font-mono font-bold text-sky-300 mt-0.5">0x{decimalVal.toString(16).toUpperCase().padStart(2, "0")}</div>
                       </div>
-                      <div className="bg-[#070a14] border-2 border-slate-700 p-2.5">
-                        <div className="text-[10px] text-slate-400">ASCII</div>
-                        <div className="text-lg sm:text-xl font-bold text-amber-300">
+                      <div className="bg-black/40 border border-white/10 rounded-xl p-3">
+                        <div className="text-[10px] text-slate-400 uppercase tracking-wider">ASCII</div>
+                        <div className="text-lg sm:text-xl font-mono font-bold text-amber-300 mt-0.5">
                           {decimalVal >= 32 && decimalVal <= 126 ? `'${String.fromCharCode(decimalVal)}'` : "CTRL"}
                         </div>
                       </div>
@@ -2754,14 +3050,14 @@ export default function App() {
 
                 {/* Stack & Queue Sandbox */}
                 {activeLab === "stackqueue" && (
-                  <div className="bg-[#11162b] pixel-box p-3.5 sm:p-6 space-y-5">
+                  <div className="glass-card rounded-2xl p-4 sm:p-6 space-y-5">
                     <div className="flex flex-wrap items-center gap-2">
                       <input
                         type="text"
                         value={dsInput}
                         onChange={(e) => setDsInput(e.target.value)}
                         placeholder="Item label (e.g. fn())"
-                        className="flex-1 min-w-[160px] bg-[#070a14] border-2 border-slate-700 px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-400"
+                        className="flex-1 min-w-[160px] bg-black/40 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-400"
                       />
                       <button
                         type="button"
@@ -2771,35 +3067,35 @@ export default function App() {
                           setQueueItems((p) => [...p, v]);
                           setDsInput("");
                         }}
-                        className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white pixel-btn"
+                        className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition"
                       >
-                        PUSH / ENQ
+                        Push / Enqueue
                       </button>
                       <button
                         type="button"
                         onClick={() => setStackItems((p) => p.slice(0, -1))}
-                        className="px-3 py-1.5 bg-[#1a2240] hover:bg-slate-700 border-2 border-slate-600 text-xs font-bold text-amber-300"
+                        className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-amber-300 transition"
                       >
-                        POP
+                        Pop
                       </button>
                       <button
                         type="button"
                         onClick={() => setQueueItems((p) => p.slice(1))}
-                        className="px-3 py-1.5 bg-[#1a2240] hover:bg-slate-700 border-2 border-slate-600 text-xs font-bold text-cyan-300"
+                        className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-sky-300 transition"
                       >
-                        DEQ
+                        Dequeue
                       </button>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="bg-[#050811] border-2 border-slate-700 p-4">
-                        <div className="text-xs font-bold text-indigo-300 mb-3">STACK (LIFO)</div>
+                      <div className="bg-[#06070c] border border-white/10 rounded-xl p-4">
+                        <div className="text-xs font-bold text-indigo-300 mb-3">Stack (LIFO)</div>
                         <div className="flex flex-col-reverse gap-2 min-h-[120px]">
                           {stackItems.length === 0 ? (
-                            <span className="text-xs text-slate-500">EMPTY STACK</span>
+                            <span className="text-xs text-slate-500">Empty stack</span>
                           ) : (
                             stackItems.map((item, i) => (
-                              <div key={i} className={`px-3 py-2 border-2 text-xs flex justify-between ${i === stackItems.length - 1 ? "bg-indigo-600/30 border-indigo-400 text-white" : "bg-[#0e1324] border-slate-700 text-slate-300"}`}>
+                              <div key={i} className={`px-3 py-2 rounded-lg border text-xs font-mono flex justify-between ${i === stackItems.length - 1 ? "bg-indigo-600/25 border-indigo-400/60 text-white" : "bg-white/[0.03] border-white/10 text-slate-300"}`}>
                                 <span>{item}</span>
                                 {i === stackItems.length - 1 && <span className="text-[10px] text-amber-300">TOP</span>}
                               </div>
@@ -2808,15 +3104,15 @@ export default function App() {
                         </div>
                       </div>
 
-                      <div className="bg-[#050811] border-2 border-slate-700 p-4">
-                        <div className="text-xs font-bold text-cyan-300 mb-3">QUEUE (FIFO)</div>
+                      <div className="bg-[#06070c] border border-white/10 rounded-xl p-4">
+                        <div className="text-xs font-bold text-sky-300 mb-3">Queue (FIFO)</div>
                         <div className="flex flex-wrap items-center gap-2 min-h-[120px] content-start">
                           {queueItems.length === 0 ? (
-                            <span className="text-xs text-slate-500">EMPTY QUEUE</span>
+                            <span className="text-xs text-slate-500">Empty queue</span>
                           ) : (
                             queueItems.map((item, i) => (
-                              <div key={i} className={`px-3 py-2 border-2 text-xs ${i === 0 ? "bg-emerald-600/25 border-emerald-400 text-emerald-200" : "bg-[#0e1324] border-slate-700 text-slate-300"}`}>
-                                {item} {i === 0 ? "← NEXT" : ""}
+                              <div key={i} className={`px-3 py-2 rounded-lg border text-xs font-mono ${i === 0 ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-200" : "bg-white/[0.03] border-white/10 text-slate-300"}`}>
+                                {item} {i === 0 ? "← Next" : ""}
                               </div>
                             ))
                           )}
@@ -2832,7 +3128,7 @@ export default function App() {
       </div>
 
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#11162b] border-2 border-cyan-400 text-cyan-200 text-xs font-bold px-4 py-2.5 shadow-[4px_4px_0px_#020617]">
+        <div className="fixed bottom-5 right-5 z-50 bg-[#131520] border border-indigo-400/40 text-slate-100 text-xs font-medium px-4 py-2.5 rounded-xl shadow-2xl">
           {toast}
         </div>
       )}
